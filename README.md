@@ -8,12 +8,12 @@ via UniFFI.
 > `bindings/go/` in fugle-dev/fugle-marketdata-sdk. Please open issues and pull
 > requests there, not here.
 
-Version: `v0.2.0-rc.15`
+Version: `v3.0.0-rc.18`
 
 ## Installation
 
 ```bash
-go get github.com/fugle-dev/fugle-marketdata-go@v0.2.0-rc.15
+go get github.com/fugle-dev/fugle-marketdata-go/v3@v3.0.0-rc.18
 ```
 
 The module ships a prebuilt static library for each supported platform, so no
@@ -45,7 +45,7 @@ import (
     "fmt"
     "log"
 
-    mkt "github.com/fugle-dev/fugle-marketdata-go"
+    mkt "github.com/fugle-dev/fugle-marketdata-go/v3"
 )
 
 func main() {
@@ -68,8 +68,10 @@ Full API documentation and WebSocket examples:
 
 ## Versioning
 
-The Go SDK follows its own `0.x` version track, shared with the C# binding. Minor
-versions may contain breaking changes until `1.0.0`.
+The Go module shares its version number with every other package of the SDK
+(Python, Node.js, C#, C++ and the Rust crates). It is offered from `3.0.0`:
+there is no 1.x or 2.x, and the major version is part of the import path
+(`/v3`). The `0.2.0-rc.N` pre-releases used the path without it.
 
 ## License
 
