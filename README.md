@@ -8,12 +8,12 @@ via UniFFI.
 > `bindings/go/` in fugle-dev/fugle-marketdata-sdk. Please open issues and pull
 > requests there, not here.
 
-Version: `v3.0.0-rc.18`
+Version: `v3.0.0-rc.19`
 
 ## Installation
 
 ```bash
-go get github.com/fugle-dev/fugle-marketdata-go/v3@v3.0.0-rc.18
+go get github.com/fugle-dev/fugle-marketdata-go/v3@v3.0.0-rc.19
 ```
 
 The module ships a prebuilt static library for each supported platform, so no
@@ -38,6 +38,9 @@ copy the `lib/` directories.
 
 ## Quick start
 
+The package is named `marketdata`, which differs from the last part of the
+module path, so the examples write the name on the import line. It is optional.
+
 ```go
 package main
 
@@ -45,11 +48,11 @@ import (
     "fmt"
     "log"
 
-    mkt "github.com/fugle-dev/fugle-marketdata-go/v3"
+    marketdata "github.com/fugle-dev/fugle-marketdata-go/v3"
 )
 
 func main() {
-    client, err := mkt.NewFugleRestClient(mkt.WithApiKey("your-api-key"))
+    client, err := marketdata.NewFugleRestClient(marketdata.WithApiKey("your-api-key"))
     if err != nil {
         log.Fatal(err)
     }
