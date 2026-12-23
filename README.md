@@ -8,12 +8,12 @@ via UniFFI.
 > `bindings/go/` in fugle-dev/fugle-marketdata-sdk. Please open issues and pull
 > requests there, not here.
 
-Version: `v3.0.0-rc.19`
+Version: `v3.0.0-rc.20`
 
 ## Installation
 
 ```bash
-go get github.com/fugle-dev/fugle-marketdata-go/v3@v3.0.0-rc.19
+go get github.com/fugle-dev/fugle-marketdata-go/v3@v3.0.0-rc.20
 ```
 
 The module ships a prebuilt static library for each supported platform, so no
