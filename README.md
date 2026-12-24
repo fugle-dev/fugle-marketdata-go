@@ -8,17 +8,18 @@ via UniFFI.
 > `bindings/go/` in fugle-dev/fugle-marketdata-sdk. Please open issues and pull
 > requests there, not here.
 
-Version: `v3.0.0-rc.22`
+Version: `v3.0.0-rc.23`
 
 ## Installation
 
 ```bash
-go get github.com/fugle-dev/fugle-marketdata-go/v3@v3.0.0-rc.22
+go get github.com/fugle-dev/fugle-marketdata-go/v3@v3.0.0-rc.23
 ```
 
 The module ships a prebuilt static library for each supported platform, so no
 Rust toolchain and no `LD_LIBRARY_PATH` / `DYLD_LIBRARY_PATH` are needed. cgo
-must be enabled and a C toolchain must be available for the final link.
+must be enabled and a C toolchain must be available for the final link. Go
+1.23.4 or later is required.
 
 | Platform | GOOS/GOARCH | Minimum OS | C toolchain |
 |----------|-------------|------------|-------------|
@@ -68,6 +69,27 @@ func main() {
 
 Full API documentation and WebSocket examples:
 <https://github.com/fugle-dev/fugle-marketdata-sdk/tree/main/bindings/go>
+
+## Futures and options after hours
+
+FutOpt requests and subscriptions are for the regular session unless you ask
+for after hours; leaving it out is not an error. Contract symbols expire, so
+look them up first:
+
+```go
+// client: a REST client; ws: a connected WebSocket client created with
+// marketdata.WithEndpoint(marketdata.WebSocketEndpointFutOpt)
+contracts, err := client.Futopt().Intraday().GetTickers("FUTURE", &marketdata.FutOptTickersParams{
+    Product:    marketdata.String("TXF"),
+    AfterHours: marketdata.Bool(true),
+})
+
+// symbol: one of the contracts listed above
+quote, err := client.Futopt().Intraday().GetQuote(symbol,
+    &marketdata.AfterHoursParams{AfterHours: marketdata.Bool(true)})
+
+err = ws.Subscribe("trades", symbol, marketdata.WithAfterHours(true))
+```
 
 ## Versioning
 
